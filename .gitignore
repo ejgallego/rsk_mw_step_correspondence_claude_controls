@@ -1,0 +1,15 @@
+# Lean / Lake build artifacts (rebuilt from source; mathlib cache is fetched)
+.lake/
+blueprint/.lake/
+
+# Generated blueprint site (rebuild with `lake exe vbp build`)
+blueprint/_out/
+
+# Packaged exports / staging copies
+RSK-blueprint.zip
+RSK-Blueprint/
+github-upload/
+
+# Tooling state
+.beam/
+.DS_Store
