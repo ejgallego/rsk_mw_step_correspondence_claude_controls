@@ -45,10 +45,17 @@ $`I^{*}`.
 *Lean*: `minB` ($`\min\mathfrak{m}`) and the inductive predicate
 `IsLeading m s` ("$`s` is one of the leading segments
 $`\Delta_{i_1},\dots,\Delta_{i_k}`") in `RSKStep/Defs/MW.lean`, with
-`IsLeading.mem` and `exists_isLeading` in `RSKStep/Lemmas/MW.lean`. The greedy recursion producing the
-*list* of leading segments (so that $`+`/$`-` are list successors) is still
-to be added for Proposition 3.3(2), where "is a set of leading indices for
-$`\mathfrak{m}'`" must be stated without fixing the greedy choice.
+`IsLeading.mem` and `exists_isLeading` in `RSKStep/Lemmas/MW.lean`. The greedy
+recursion producing the *list* of leading segments (so that $`+`/$`-` are
+list successors) is `leadingList` in `RSKStep/Defs/MW.lean`, built from
+`firstLeading?` ($`\Delta_{i_1}`) and `nextLeading?` ($`\Delta_{i_j}\mapsto
+\Delta_{i_{j+1}}`); it is certified against `IsLeading` by
+`isLeading_iff_mem_leadingList` in `RSKStep/Lemmas/MW.lean`, with
+`leadingList_isChain` (consecutive entries are greedy successors) and
+`leadingList_getElem_b` ($`b(\Delta_{i_{j+1}})=\min\mathfrak{m}+j`, so
+$`\Delta^{\circ}(\mathfrak{m})=[\min\mathfrak{m},\min\mathfrak{m}+k-1]` with
+$`k` the list length). For Proposition 3.3(2), "is a set of leading indices
+for $`\mathfrak{m}'`" must still be stated without fixing the greedy choice.
 :::
 
 :::definition "mw_dagger" (parent := "mw_core") (tags := "todo") (effort := "small") (priority := "high")
@@ -74,7 +81,7 @@ segment-level characterization $`[\min\mathfrak{m},\min\mathfrak{m}]\notin\mathf
 (so it does not depend on {uses "mw_dagger"}[]).
 :::
 
-:::definition "distinguished" (parent := "mw_core") (tags := "todo") (effort := "small") (priority := "high")
+:::definition "distinguished" (parent := "mw_core") (tags := "formalized") (effort := "small") (priority := "high")
 (§3.2, before `lem: main2`.) Fix admissible enumerations as in
 {uses "k_step"}[]. An index $`i\in I` is *special* if $`i\in I^{\natural}`,
 and *distinguished* if $`i\in I^{\natural}` or
@@ -84,12 +91,13 @@ depend on the chosen admissible enumerations. For every $`i\in I` there is a
 unique distinguished $`j\in I` with $`\Delta_i=\Delta_j` and
 $`\mathfrak{d}(i)=\mathfrak{d}(j)`.
 
-*Lean*: not yet formalized. In the `fiberList` picture, position $`r` in
-`fiberList m k` is distinguished iff $`r` is the last position of its
-segment value (i.e. `r+1 = length` or `(fiberList m k)[r+1] ≠ (fiberList m k)[r]`).
+*Lean*: `DistinguishedPos` in `RSKStep/Defs/MW.lean` — in the `fiberList`
+picture, position $`r` in `fiberList m k` is distinguished iff $`r` is the
+last position of its segment value, stated via `getElem?`:
+`(fiberList m k)[r]? ≠ none ∧ (fiberList m k)[r]? ≠ (fiberList m k)[r+1]?`.
 :::
 
-:::definition "sharp_index" (parent := "mw_core") (tags := "todo") (effort := "small") (priority := "high")
+:::definition "sharp_index" (parent := "mw_core") (tags := "formalized") (effort := "small") (priority := "high")
 For $`i\in I^{*}` (see {uses "mw_leading"}[]), let $`i^{\#}\in I` be the
 {uses "distinguished"}[] index such that $`b(\Delta_i)=b(\Delta_{i^{\#}})`,
 $`\mathfrak{d}_{\mathfrak{m}}(i)=\mathfrak{d}_{\mathfrak{m}}(i^{\#})` (see
@@ -97,8 +105,16 @@ $`\mathfrak{d}_{\mathfrak{m}}(i)=\mathfrak{d}_{\mathfrak{m}}(i^{\#})` (see
 properties. (It exists: the unique distinguished index carrying
 $`\Delta_i` is a candidate.)
 
-*Lean*: not yet formalized; in the `fiberList` picture this is the last
-position in the fiber of $`i` whose begin equals $`b(\Delta_i)`.
+*Lean*: `sharpPos` and `sharpDer` in `RSKStep/Defs/MW.lean` — in the
+`fiberList` picture $`i^{\#}` is `sharpPos m k a`, the last position in the
+depth-$`k` fiber whose begin equals $`a = b(\Delta_i)`, and `sharpDer m s` is
+the derived segment $`\Delta'_{i^{\#}}` it produces. Certified in
+`RSKStep/Lemmas/MW.lean`: `sharpPos_spec` (in range, begin $`a`, last such),
+`sharpPos_e_min` (minimal end), `distinguishedPos_sharpPos` (it is
+distinguished); under the standing hypothesis, for a leading segment:
+`sharpPos_add_one_lt_length` (not last in its fiber, via
+{uses "prop_main2_1"}[]), `sharpDer_b` and `sharpDer_e_le` (the paper's
+`eq: dist`), and `sharpDer_mem_der` ($`I_{\sharp}\subset I'`).
 :::
 
 :::proposition "prop_main2_1" (parent := "mw_core") (tags := "formalized") (effort := "medium") (priority := "high")

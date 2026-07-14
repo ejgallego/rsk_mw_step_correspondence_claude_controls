@@ -12,7 +12,7 @@ This chapter covers the machinery of §2.2.2 of the paper: the depth function,
 Lemma 2.1 (`lem: ib`), admissible enumerations, the map
 $`\mathcal{K}(\mathfrak{m})=(\lambda(\mathfrak{m}),\mathfrak{m}')` of one RSK
 step, equation (2.4) (`eq: del'del`), and Lemma 2.2 (`lem: id`). All of it
-except Lemma 2.2(3) is already formalized in `RSKStep/`; the file
+is formalized in `RSKStep/`; the file
 `RSKStep/Lemmas/Main.lean` additionally proves that $`\lambda(\mathfrak{m})` is a
 ladder dominating $`\mathfrak{m}'` (`isLadder_ell`, `ell_dominates_der`),
 which is not itself needed for Proposition 3.3(2).
@@ -212,14 +212,14 @@ $`\Delta_{i^{\vee}}\subsetneq\Delta_j\subsetneq\Delta_i`, contradicting
 {uses "lem_id_1"}[].
 :::
 
-:::lemma_ "lem_id_3" (parent := "rsk_step_core") (tags := "todo") (effort := "small") (priority := "high")
+:::lemma_ "lem_id_3" (parent := "rsk_step_core") (tags := "formalized") (effort := "small") (priority := "high")
 *Lemma 2.2(3)* (`itm: id3`). Suppose $`b(\Delta_j)\ge b(\Delta_i)` and
 $`e(\Delta_i')\le e(\Delta_j)` for some $`i,j\in I` (see {uses "k_step"}[]).
 Then $`\mathfrak{d}(j)\le\mathfrak{d}(i)`.
 
-*Lean*: *not yet formalized* — the weak-inequality companion of
-`depth_lt_of_b_gt_of_der_e_lt`; it is applied three times in the proof of
-Proposition 3.3(2).
+*Lean*: `depth_le_of_b_ge_of_der_e_le` in `RSKStep/Lemmas/KStep.lean` — the
+weak-inequality companion of `depth_lt_of_b_gt_of_der_e_lt`; it is applied
+three times in the proof of Proposition 3.3(2).
 :::
 
 :::proof "lem_id_3"

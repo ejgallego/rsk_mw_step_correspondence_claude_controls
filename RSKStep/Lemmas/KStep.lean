@@ -216,6 +216,26 @@ lemma depth_lt_of_b_gt_of_der_e_lt (h : r + 1 < (fiberList m k).length) {u : Seg
       (by rw [hmem_r1.2]; exact not_lt.mp hge)
   exact absurd (depth_lt_of_between h hu h₂ h₁) (by omega)
 
+/-- **Lemma 2.2(3)** (`lem: id (3)`): if `b(Δ_j) ≥ b(Δᵢ)` and `e(Δ'ᵢ) ≤ e(Δ_j)`
+then `𝔡(j) ≤ 𝔡(i)` — the weak-inequality companion of
+`depth_lt_of_b_gt_of_der_e_lt`. -/
+lemma depth_le_of_b_ge_of_der_e_le (h : r + 1 < (fiberList m k).length) {u : Segment}
+    (hu : u ∈ m)
+    (hb : ((fiberList m k)[r]'(by omega)).b ≤ u.b)
+    (he : (glue ((fiberList m k)[r]'(by omega)) ((fiberList m k)[r+1])).e ≤ u.e) :
+    depth m u ≤ k := by
+  by_contra hgt
+  have hmem_r := mem_fiberList.mp (List.getElem_mem (by omega : r < (fiberList m k).length))
+  have hmem_r1 := mem_fiberList.mp (List.getElem_mem h)
+  rw [der_e h] at he
+  -- `u ⊂ Δᵢ` by Lemma 2.1(2a)
+  have h₁ : u ⊂ (fiberList m k)[r]'(by omega) :=
+    ssubset_of_b_le_of_depth_lt hu hb (by rw [hmem_r.2]; omega)
+  -- `Δ_{i∨} ⊂ u` by Lemma 2.1(4)
+  have h₂ : (fiberList m k)[r+1] ⊂ u :=
+    ssubset_of_e_le_of_depth_lt hu he (by rw [hmem_r1.2]; omega)
+  exact absurd (depth_lt_of_between h hu h₂ h₁) (by omega)
+
 /-- **Corollary 2.3, second part** (`cor: ic`): if `Δ'ᵢ ≪ Δ'ⱼ` for two derived
 segments, then the source depths satisfy `𝔡(j) < 𝔡(i)`.  Here: a derived
 segment of the depth-`k` fiber `≪` a derived segment of the depth-`j` fiber
