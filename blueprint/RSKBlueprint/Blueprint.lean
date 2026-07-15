@@ -37,10 +37,6 @@ remaining work, with the target itself tagged `target`.
 {include 0 RSKBlueprint.Chapters.DepthAndKStep}
 {include 0 RSKBlueprint.Chapters.MW}
 
-# Dependency graph
-
 {blueprint_graph}
-
-# Summary
 
 {blueprint_summary}

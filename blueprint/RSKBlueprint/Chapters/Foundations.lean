@@ -14,7 +14,7 @@ of RSK, the Mœglin–Waldspurger step, and finally Proposition 3.3(2) — is
 phrased in these terms.
 
 :::group "foundations"
-Basic vocabulary: segments, the order $`\ll`, multisegments, and ladders.
+Basic vocabulary: segments, the order ≪, multisegments, and ladders.
 :::
 
 :::definition "segment" (parent := "foundations") (tags := "formalized")
