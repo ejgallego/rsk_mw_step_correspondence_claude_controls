@@ -22,8 +22,9 @@ lemma fiberList_coe (m : Multiset Segment) (k : ℕ) :
   Multiset.sort_eq _ _
 
 lemma fiberList_sorted (m : Multiset Segment) (k : ℕ) :
-    (fiberList m k).Sorted (· ≤ ·) :=
-  Multiset.sort_sorted _ _
+    (fiberList m k).SortedLE := by
+  rw [fiberList]
+  exact (Multiset.pairwise_sort _ _).sortedLE
 
 lemma fiberList_nonempty {m : Multiset Segment} (hm : m ≠ 0) {k : ℕ}
     (hk : k ≤ maxDepth m) : fiberList m k ≠ [] := by
@@ -39,7 +40,7 @@ lemma fiberList_le_of_le {m : Multiset Segment} {k : ℕ} {p q : ℕ}
     (fiberList m k)[p]'(lt_of_le_of_lt hpq hq) ≤ (fiberList m k)[q] := by
   rcases eq_or_lt_of_le hpq with rfl | hlt
   · exact le_refl _
-  · exact List.pairwise_iff_getElem.mp (fiberList_sorted m k) p q _ hq hlt
+  · exact List.pairwise_iff_getElem.mp (fiberList_sorted m k).pairwise p q _ hq hlt
 
 /-- Along the admissible enumeration, later segments are contained in earlier
 ones. -/

@@ -27,7 +27,7 @@ variable {m : Multiset Segment} {k : ℕ}
 
 lemma ladderSeg_b (hne : fiberList m k ≠ []) :
     (ladderSeg m k).b = ((fiberList m k).getLast hne).b := by
-  rw [ladderSeg, List.getLastD_eq_getLast?, List.getLast?_eq_getLast hne]
+  rw [ladderSeg, List.getLastD_eq_getLast?, List.getLast?_eq_some_getLast hne]
   rfl
 
 lemma getLast_b_le_head_e (hne : fiberList m k ≠ []) :
@@ -40,8 +40,8 @@ lemma getLast_b_le_head_e (hne : fiberList m k ≠ []) :
 
 lemma ladderSeg_e (hne : fiberList m k ≠ []) :
     (ladderSeg m k).e = ((fiberList m k).head hne).e := by
-  rw [ladderSeg, List.getLastD_eq_getLast?, List.getLast?_eq_getLast hne,
-    List.headD_eq_head?, List.head?_eq_head hne]
+  rw [ladderSeg, List.getLastD_eq_getLast?, List.getLast?_eq_some_getLast hne,
+    List.headD_eq_head?, List.head?_eq_some_head hne]
   exact glue_e (getLast_b_le_head_e hne)
 
 /-- Equation (2.2), begin: `b(Λ_k) = max` of the begins over the fiber. -/

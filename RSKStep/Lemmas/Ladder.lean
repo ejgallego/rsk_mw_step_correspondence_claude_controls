@@ -37,29 +37,27 @@ lemma mem_standardList {l : Multiset Segment} {s : Segment} :
 lemma standardList_anti {l : Multiset Segment} {i j : ℕ}
     (hj : j < (standardList l).length) (hij : i < j) :
     (standardList l)[j] ≤ (standardList l)[i]'(by omega) := by
-  have hs : (l.sort (· ≤ ·)).Sorted (· ≤ ·) := Multiset.sort_sorted _ _
+  have hs : (l.sort (· ≤ ·)).SortedLE := (Multiset.pairwise_sort _ _).sortedLE
   have hlen : (standardList l).length = (l.sort (· ≤ ·)).length := by
     rw [standardList, List.length_reverse]
   simp only [standardList] at hj ⊢
   rw [List.getElem_reverse, List.getElem_reverse]
-  apply List.pairwise_iff_getElem.mp hs
+  apply List.pairwise_iff_getElem.mp hs.pairwise
   rw [List.length_reverse] at hj
   omega
 
 /-- If a list is sorted (ascending) for the canonical order, it is the sorted
 enumeration of its own multiset. -/
-lemma sort_coe_of_sorted {L : List Segment} (h : L.Sorted (· ≤ ·)) :
+lemma sort_coe_of_sorted {L : List Segment} (h : L.SortedLE) :
     (L : Multiset Segment).sort (· ≤ ·) = L := by
-  apply List.eq_of_perm_of_sorted _ (Multiset.sort_sorted _ _) h
+  apply List.Perm.eq_of_sortedLE (Multiset.pairwise_sort _ _).sortedLE h
   rw [← Multiset.coe_eq_coe, Multiset.sort_eq]
-  intro a b _ _ hab hba
-  exact le_antisymm hab hba
 
 /-- A `≪`-increasing list, reversed, is its multiset's `standardList`. -/
 lemma standardList_of_chain {L : List Segment} (h : L.IsChain (· ≪ ·)) :
     standardList (L : Multiset Segment) = L.reverse := by
   rw [standardList, sort_coe_of_sorted]
-  exact List.Pairwise.imp le_of_ll (List.isChain_iff_pairwise.mp h)
+  exact (List.Pairwise.imp le_of_ll (List.isChain_iff_pairwise.mp h)).sortedLE
 
 /-- A `≪`-decreasing list is its multiset's `standardList`. -/
 lemma standardList_of_desc {L : List Segment} (h : L.IsChain (fun a b => b ≪ a)) :

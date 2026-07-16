@@ -338,7 +338,7 @@ theorem exists_b_gt_of_isLeading {m : Multiset Segment}
   | base hsm hb hemin =>
     rename_i s
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     -- the last entry `w` of the fiber of `s` also begins at `min 𝔪` …
     have hne : fiberList m (depth m s) ≠ [] := by
       intro h
@@ -363,7 +363,7 @@ theorem exists_b_gt_of_isLeading {m : Multiset Segment}
   | step hs htm hll hb hemin ih =>
     rename_i s t
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     -- `w` given by the induction hypothesis has depth `> 𝔡(t)` …
     obtain ⟨w, hwm, hwb, hwd⟩ := ih
     have hdt : depth m t < depth m w := by

@@ -64,7 +64,7 @@ lemma ssubset_of_subset_of_ssubset {s t u : Segment} (h₁ : s ⊆ t) (h₂ : t 
 lemma nested_of_not_ll {s t : Segment} (h₁ : ¬ s ≪ t) (h₂ : ¬ t ≪ s) :
     s ⊆ t ∨ t ⊆ s := by
   rw [ll_def] at h₁ h₂
-  push_neg at h₁ h₂
+  push Not at h₁ h₂
   rcases lt_or_ge s.b t.b with hb | hb
   · exact Or.inr ⟨hb.le, h₁ hb⟩
   · rcases lt_or_ge t.b s.b with hb' | hb'

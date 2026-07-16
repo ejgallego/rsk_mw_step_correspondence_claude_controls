@@ -90,7 +90,7 @@ lemma ssubset_of_b_lt_of_depth_le {m : Multiset Segment} {s t : Segment}
     (ht : t ∈ m) (hb : s.b < t.b) (hd : depth m s ≤ depth m t) : t ⊂ s := by
   have hnll : ¬ s ≪ t := fun h => absurd hd (not_le.mpr (depth_lt_of_ll ht h))
   rw [ll_def] at hnll
-  push_neg at hnll
+  push Not at hnll
   exact ⟨⟨hb.le, hnll hb⟩, fun he => absurd hb (by rw [he]; omega)⟩
 
 /-- If `b(s) = b(t)` and `e(s) ≤ e(t)` then `depth m t ≤ depth m s`. -/
@@ -124,7 +124,7 @@ lemma ssubset_of_e_lt_of_depth_le {m : Multiset Segment} {s t : Segment}
     (ht : t ∈ m) (he : s.e < t.e) (hd : depth m s ≤ depth m t) : s ⊂ t := by
   have hnll : ¬ s ≪ t := fun h => absurd hd (not_le.mpr (depth_lt_of_ll ht h))
   rw [ll_def] at hnll
-  push_neg at hnll
+  push Not at hnll
   have hb : t.b ≤ s.b := by
     by_contra hb
     exact absurd he (not_lt.mpr (hnll (not_le.mp hb)))
